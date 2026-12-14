@@ -392,12 +392,11 @@
     import {
       getDatabase,
       ref,
-      push,
       remove,
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const DB_BASE = "https://staff-evaluation-102a0-default-rtdb.firebaseio.com";
+    const DB_BASE = "https://staff-evaluation-102a0-default-rtdb.europe-west1.firebasedatabase.app";
     const REST_URL = `${DB_BASE}/evaluations.json`;
 
     const firebaseConfig = {
@@ -625,7 +624,7 @@
       allRecords = normalizeRecords(data);
       renderTable();
       if (!sdkConnected) {
-        setConnectedUI("متصل عبر الشبكة المباشرة", "connected");
+        setConnectedUI("متصل ومزامن لحظياً", "connected");
       }
     }
 
