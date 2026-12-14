@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام تقييم الموظفين اللحظي</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f5f8; color: #1f2937; padding: 20px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    h1, h2 { margin-top: 0; color: #111827; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    .total-box { margin-top: 14px; padding: 12px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    button { margin-top: 14px; background: #2563eb; color: #fff; border: none; padding: 11px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #e5e7eb; color: #111827; margin-right: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: right; font-size: 14px; }
+    th { background: #f9fafb; font-weight: 700; }
+    .status { font-size: 12px; color: #059669; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>نظام تقييم الموظفين (من 100)</h1>
+      <div class="status" id="syncStatus">جاري الاتصال بقاعدة البيانات...</div>
+
+      <form id="evalForm">
+        <div class="grid">
+          <div>
+            <label>اسم الموظف</label>
+            <input type="text" id="empName" required placeholder="مثال: علي خضير" />
+          </div>
+          <div>
+            <label>اسم المقيّم / المسؤول</label>
+            <input type="text" id="evaluatorName" required placeholder="مثال: محمود عماد" />
+          </div>
+          <div>
+            <label>الالتزام (0 - 20)</label>
+            <input type="number" class="score-input" id="compliance" min="0" max="20" value="20" required />
+          </div>
+          <div>
+            <label>الأداء (0 - 20)</label>
+            <input type="number" class="score-input" id="performance" min="0" max="20" value="20" required />
+          </div>
+          <div>
+            <label>التعليمات (0 - 20)</label>
+            <input type="number" class="score-input" id="instructions" min="0" max="20" value="20" required />
+          </div>
+          <div>
+            <label>العمل الجماعي (0 - 20)</label>
+            <input type="number" class="score-input" id="teamwork" min="0" max="20" value="20" required />
+          </div>
+          <div>
+            <label>المبادرة (0 - 20)</label>
+            <input type="number" class="score-input" id="initiative" min="0" max="20" value="20" required />
+          </div>
+        </div>
+
+        <div class="total-box">
+          <span>المجموع الكلي:</span>
+          <span id="totalScore">100 / 100</span>
+        </div>
+
+        <button type="submit" id="saveBtn">حفظ التقييم</button>
+        <button type="button" class="secondary" id="resetBtn">تفريغ الحقول</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>سجل التقييمات اللحظي</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>الموظف</th>
+              <th>الالتزام</th>
+              <th>الأداء</th>
+              <th>التعليمات</th>
+              <th>العمل الجماعي</th>
+              <th>المبادرة</th>
+              <th>المجموع</th>
+              <th>آخر مقيّم</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC0ENKh9uCKqPDCcCirB3zwVza7QRrJ-GY",
+      authDomain: "staff-evaluation-102a0.firebaseapp.com",
+      // تأكد من تطابق databaseURL مع الرابط الظاهر في تبويب Data داخل Realtime Database
+      databaseURL: "https://staff-evaluation-102a0-default-rtdb.firebaseio.com",
+      projectId: "staff-evaluation-102a0",
+      storageBucket: "staff-evaluation-102a0.firebasestorage.app",
+      messagingSenderId: "58717441823",
+      appId: "1:58717441823:web:3413f3e49c6cc1029d2a2a",
+      measurementId: "G-M0HQFH5K62"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const evalsRef = ref(db, "staff_evaluation_v1/evaluations");
+
+    const scoreInputs = document.querySelectorAll(".score-input");
+    const totalScoreEl = document.getElementById("totalScore");
+    const form = document.getElementById("evalForm");
+    const recordsBody = document.getElementById("recordsBody");
+    const syncStatus = document.getElementById("syncStatus");
+
+    function updateTotalPreview() {
+      let sum = 0;
+      scoreInputs.forEach((inp) => {
+        const val = Math.max(0, Math.min(20, Number(inp.value) || 0));
+        inp.value = val;
+        sum += val;
+      });
+      totalScoreEl.textContent = `${sum} / 100`;
+      return sum;
+    }
+
+    scoreInputs.forEach((inp) => inp.addEventListener("input", updateTotalPreview));
+
+    function makeSafeKey(name) {
+      return name.trim().toLowerCase().replace(/[.#$[\]/\s]+/g, "_");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const empName = document.getElementById("empName").value.trim();
+      const evaluatorName = document.getElementById("evaluatorName").value.trim();
+      if (!empName || !evaluatorName) return;
+
+      const compliance = Number(document.getElementById("compliance").value) || 0;
+      const performance = Number(document.getElementById("performance").value) || 0;
+      const instructions = Number(document.getElementById("instructions").value) || 0;
+      const teamwork = Number(document.getElementById("teamwork").value) || 0;
+      const initiative = Number(document.getElementById("initiative").value) || 0;
+      const total = compliance + performance + instructions + teamwork + initiative;
+
+      const key = makeSafeKey(empName);
+      await set(ref(db, `staff_evaluation_v1/evaluations/${key}`), {
+        empName,
+        evaluatorName,
+        compliance,
+        performance,
+        instructions,
+        teamwork,
+        initiative,
+        total,
+        updatedAt: new Date().toISOString()
+      });
+
+      syncStatus.textContent = `تم حفظ وتحديث تقييم (${empName}) لحظياً`;
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      form.reset();
+      scoreInputs.forEach((inp) => (inp.value = 20));
+      updateTotalPreview();
+    });
+
+    onValue(evalsRef, (snapshot) => {
+      const data = snapshot.val() || {};
+      const rows = Object.entries(data);
+      recordsBody.innerHTML = "";
+
+      if (rows.length === 0) {
+        recordsBody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#6b7280;">لا توجد تقييمات محفوظة بعد</td></tr>`;
+      } else {
+        rows.forEach(([key, item]) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${item.empName}</strong></td>
+            <td>${item.compliance}</td>
+            <td>${item.performance}</td>
+            <td>${item.instructions}</td>
+            <td>${item.teamwork}</td>
+            <td>${item.initiative}</td>
+            <td><strong>${item.total}</strong></td>
+            <td>${item.evaluatorName || "-"}</td>
+            <td><button type="button" class="secondary" style="margin:0;padding:5px 10px;" data-del="${key}">حذف</button></td>
+          `;
+          tr.querySelector("[data-del]").addEventListener("click", () => {
+            remove(ref(db, `staff_evaluation_v1/evaluations/${key}`));
+          });
+          recordsBody.appendChild(tr);
+        });
+      }
+
+      syncStatus.textContent = `متصل ومزامن لحظياً (${rows.length} موظف)`;
+    }, (err) => {
+      syncStatus.textContent = `خطأ في الاتصال: ${err.message}`;
+    });
+  </script>
+</body>
+</html>
