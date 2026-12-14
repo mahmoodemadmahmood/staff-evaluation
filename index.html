@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منظومة تقييم أداء الموظفين | متابعة لحظية</title>
+  <title>منظومة تقييم أداء الموظفين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding: 20px 14px 48px;
+      line-height: 1.6;
+      padding: 18px 12px 48px;
     }
 
     .ltr-num {
@@ -47,24 +47,27 @@
       display: inline-block;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 140%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 24px 26px;
+      padding: 20px 24px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .topbar h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
-    .topbar p { color: #cbd5e1; font-size: 0.92rem; }
+    .topbar h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 3px; }
+    .topbar p { color: #cbd5e1; font-size: 0.88rem; }
 
     .status-pill {
       display: inline-flex;
@@ -74,7 +77,7 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
@@ -98,55 +101,50 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: 1fr; }
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
     }
 
-    .stat-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .stat-value { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
-    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 940px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); }
+    .stat-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
 
     .card-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
-    .card-title { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .card-title { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
     .card-badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       background: var(--accent-soft);
       color: var(--accent);
@@ -154,27 +152,83 @@
       border-radius: 999px;
     }
 
-    .form-group { margin-bottom: 14px; }
-
-    label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 180px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    label span.max-hint { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+    @media (max-width: 760px) {
+      .meta-row { grid-template-columns: 1fr; }
+    }
+
+    .criteria-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .criteria-list { grid-template-columns: 1fr; }
+    }
+
+    .criterion-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .criterion-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .criterion-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .criterion-desc {
+      font-size: 0.79rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .criterion-input {
+      width: 92px;
+      text-align: center;
+      font-weight: 800;
+      padding: 8px 10px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
 
     input[type="text"],
     input[type="number"],
-    select {
+    input[type="password"],
+    select,
+    textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text);
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -182,70 +236,162 @@
       outline: none;
     }
 
-    input:focus, select:focus {
+    textarea { resize: vertical; min-height: 60px; }
+
+    input:focus, select:focus, textarea:focus {
       background: #fff;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
     }
 
-    .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 480px) { .criteria-grid { grid-template-columns: 1fr; } }
+    .form-footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .form-footer { grid-template-columns: 1fr; }
+    }
 
     .total-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 16px 0;
+      gap: 12px;
     }
 
-    .total-score { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .total-score { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
 
-    .btn-row { display: flex; gap: 10px; }
+    .btn-row { display: flex; gap: 9px; }
 
     button {
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       border: none;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       cursor: pointer;
     }
 
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { flex: 1; background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--accent); color: #fff; min-width: 170px; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
     .btn-secondary { background: #e2e8f0; color: #334155; }
-    .btn-export { background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); padding: 7px 12px; font-size: 0.82rem; }
-    .btn-delete { background: transparent; color: var(--danger); border: 1px solid #fecaca; padding: 4px 9px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-export { background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); padding: 7px 12px; font-size: 0.8rem; }
 
-    .feedback-msg { margin-top: 12px; font-size: 0.85rem; font-weight: 700; min-height: 22px; word-break: break-word; }
+    .action-btns { display: flex; gap: 5px; flex-wrap: nowrap; }
+    .btn-edit {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .btn-delete {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .toolbar input { flex: 1 1 200px; }
-    .toolbar select { width: auto; min-width: 155px; }
+    .feedback-msg { margin-top: 10px; font-size: 0.84rem; font-weight: 700; min-height: 20px; word-break: break-word; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 13px; }
+    .toolbar input { flex: 1 1 180px; }
+    .toolbar select { width: auto; min-width: 145px; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 740px; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; font-size: 0.85rem; }
     thead { background: #f8fafc; border-bottom: 1px solid var(--border); }
-    th { padding: 12px 10px; text-align: right; font-weight: 700; color: #475569; white-space: nowrap; }
-    td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    th { padding: 10px 8px; text-align: right; font-weight: 700; color: #475569; white-space: nowrap; }
+    td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+
+    @media (max-width: 640px) {
+      table { min-width: 620px; font-size: 0.79rem; }
+      th, td { padding: 8px 6px; }
+    }
 
     .emp-name { font-weight: 700; color: var(--primary); display: block; }
-    .eval-meta { font-size: 0.76rem; color: var(--muted); }
-    .score-badge { font-weight: 800; font-size: 0.92rem; color: var(--primary); }
+    .eval-meta { font-size: 0.74rem; color: var(--muted); display: block; }
+    .note-text {
+      font-size: 0.75rem;
+      color: #334155;
+      background: #f8fafc;
+      border-right: 2px solid var(--accent);
+      padding: 2px 6px;
+      margin-top: 4px;
+      border-radius: 4px;
+    }
+    .score-badge { font-weight: 800; font-size: 0.88rem; color: var(--primary); white-space: nowrap; }
 
-    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .shift-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      margin-right: 4px;
+    }
+
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
     .tag-excellent { background: var(--success-bg); color: var(--success); }
     .tag-verygood { background: var(--info-bg); color: var(--info); }
     .tag-good { background: var(--warning-bg); color: var(--warning); }
     .tag-low { background: var(--danger-bg); color: var(--danger); }
 
-    .empty-state { text-align: center; padding: 40px 18px; color: var(--muted); }
-    .empty-state strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 4px; }
+    /* Manager Panel */
+    .manager-lock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .manager-lock input {
+      max-width: 220px;
+    }
+    .manager-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    .manager-controls select {
+      width: auto;
+      min-width: 170px;
+    }
+    .alert-note {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--warning);
+      background: var(--warning-bg);
+      padding: 4px 8px;
+      border-radius: 7px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--muted); }
+    .empty-state strong { display: block; color: var(--text); font-size: 0.98rem; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -253,7 +399,7 @@
     <header class="topbar">
       <div>
         <h1>منظومة تقييم أداء الموظفين</h1>
-        <p>متابعة الأداء من 100 درجة عبر خمسة معايير أساسية بمزامنة فورية بين الإدارة</p>
+        <p>متابعة الأداء اليومي والمراجعة الدورية كل 15 يوماً بمزامنة فورية</p>
       </div>
       <div id="connectionStatus" class="status-pill">
         <span class="dot"></span>
@@ -279,112 +425,198 @@
       </div>
     </section>
 
-    <div class="main-grid">
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">إدخال تقييم جديد</h2>
-          <span class="card-badge ltr-num">5 × 20</span>
+    <!-- Evaluation Form -->
+    <section class="card">
+      <div class="card-header">
+        <h2 id="formTitle" class="card-title">إدخال تقييم جديد</h2>
+        <span class="card-badge ltr-num">5 معايير × 20</span>
+      </div>
+
+      <form id="evalForm" novalidate>
+        <div class="meta-row">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="employeeName">اسم الموظف</label>
+            <input type="text" id="employeeName" autocomplete="off" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="evaluatorName">اسم المسؤول</label>
+            <input type="text" id="evaluatorName" autocomplete="off" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="shiftSelect">الشفت</label>
+            <select id="shiftSelect">
+              <option value="مسائي">مسائي</option>
+              <option value="صباحي">صباحي</option>
+            </select>
+          </div>
         </div>
 
-        <form id="evalForm" novalidate>
-          <div class="form-group">
-            <label for="employeeName">اسم الموظف</label>
-            <input type="text" id="employeeName" placeholder="مثال: علي خضير فرعين" required />
+        <div class="criteria-list">
+          <div class="criterion-box">
+            <div class="criterion-top">
+              <label for="commitment" class="criterion-title" style="margin:0;">الالتزام (0 - 20)</label>
+              <input type="number" id="commitment" class="criterion-input ltr-num" min="0" max="20" step="1" required />
+            </div>
+            <div class="criterion-desc">الالتزام بوقت الحضور والانصراف والانضباط بمواعيد الدوام المحددة.</div>
           </div>
 
-          <div class="form-group">
-            <label for="evaluatorName">اسم المقيّم / المسؤول</label>
-            <input type="text" id="evaluatorName" placeholder="مثال: محمود عماد" required />
+          <div class="criterion-box">
+            <div class="criterion-top">
+              <label for="performance" class="criterion-title" style="margin:0;">الأداء (0 - 20)</label>
+              <input type="number" id="performance" class="criterion-input ltr-num" min="0" max="20" step="1" required />
+            </div>
+            <div class="criterion-desc">أداء الموظف في العمل وجودة التنفيذ، مثل الالتزام بالميزان ودقة الأوزان بالآيتمات وسرعة العمل.</div>
           </div>
 
-          <div class="criteria-grid">
-            <div class="form-group">
-              <label for="commitment">الالتزام <span class="max-hint ltr-num">0 - 20</span></label>
-              <input type="number" id="commitment" min="0" max="20" step="1" value="18" required />
+          <div class="criterion-box">
+            <div class="criterion-top">
+              <label for="instructions" class="criterion-title" style="margin:0;">التعليمات (0 - 20)</label>
+              <input type="number" id="instructions" class="criterion-input ltr-num" min="0" max="20" step="1" required />
             </div>
-
-            <div class="form-group">
-              <label for="performance">الأداء <span class="max-hint ltr-num">0 - 20</span></label>
-              <input type="number" id="performance" min="0" max="20" step="1" value="18" required />
-            </div>
-
-            <div class="form-group">
-              <label for="instructions">التعليمات <span class="max-hint ltr-num">0 - 20</span></label>
-              <input type="number" id="instructions" min="0" max="20" step="1" value="18" required />
-            </div>
-
-            <div class="form-group">
-              <label for="teamwork">العمل الجماعي <span class="max-hint ltr-num">0 - 20</span></label>
-              <input type="number" id="teamwork" min="0" max="20" step="1" value="18" required />
-            </div>
+            <div class="criterion-desc">الالتزام بالتعليمات الإدارية والتشغيلية وتطبيق التوجيهات بدقة بدون مخالفة.</div>
           </div>
 
-          <div class="form-group">
-            <label for="initiative">المبادرة <span class="max-hint ltr-num">0 - 20</span></label>
-            <input type="number" id="initiative" min="0" max="20" step="1" value="18" required />
+          <div class="criterion-box">
+            <div class="criterion-top">
+              <label for="teamwork" class="criterion-title" style="margin:0;">العمل الجماعي (0 - 20)</label>
+              <input type="number" id="teamwork" class="criterion-input ltr-num" min="0" max="20" step="1" required />
+            </div>
+            <div class="criterion-desc">التعاون مع باقي الكادر ومساعدة الزملاء والحفاظ على انسجام الشفت أثناء الضغط.</div>
           </div>
 
+          <div class="criterion-box" style="grid-column: 1 / -1;">
+            <div class="criterion-top">
+              <label for="initiative" class="criterion-title" style="margin:0;">المبادرة (0 - 20)</label>
+              <input type="number" id="initiative" class="criterion-input ltr-num" min="0" max="20" step="1" required />
+            </div>
+            <div class="criterion-desc">المبادرة بتحمل المسؤولية، تنبيه المشاكل قبل تفاقمها، واقتراح خطوات تحسّن العمل.</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:12px;">
+          <label for="notesInput">ملاحظات إدارية (اختياري)</label>
+          <textarea id="notesInput"></textarea>
+        </div>
+
+        <div class="form-footer">
           <div class="total-box">
             <div>
               <div style="font-weight: 700; font-size: 0.9rem;">المجموع الكلي</div>
-              <div id="liveRatingLabel" style="font-size: 0.78rem; color: var(--muted);">التقدير المتوقع: ممتاز</div>
+              <div id="liveRatingLabel" style="font-size: 0.78rem; color: var(--muted);">أدخل الدرجات الخمس لحساب المجموع</div>
             </div>
-            <div id="totalScore" class="total-score ltr-num">90 / 100</div>
+            <div id="totalScore" class="total-score ltr-num">— / 100</div>
           </div>
 
           <div class="btn-row">
             <button type="submit" id="submitBtn" class="btn-primary">اعتماد وحفظ التقييم</button>
             <button type="button" id="resetBtn" class="btn-secondary">تفريغ</button>
           </div>
-
-          <div id="feedbackMsg" class="feedback-msg"></div>
-        </form>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">سجل التقييمات اللحظي</h2>
-          <button type="button" id="exportCsvBtn" class="btn-export">تصدير Excel (CSV)</button>
         </div>
 
-        <div class="toolbar">
-          <input type="text" id="searchInput" placeholder="ابحث باسم الموظف أو المقيّم..." />
-          <select id="ratingFilter">
-            <option value="all">كل التقديرات</option>
-            <option value="excellent">ممتاز (85 فأعلى)</option>
-            <option value="verygood">جيد جداً (70 - 84)</option>
-            <option value="good">جيد (50 - 69)</option>
-            <option value="low">يحتاج متابعة (أقل من 50)</option>
-          </select>
+        <div id="feedbackMsg" class="feedback-msg"></div>
+      </form>
+    </section>
+
+    <!-- Live Records Table -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">سجل التقييمات اللحظي</h2>
+        <button type="button" id="exportCsvBtn" class="btn-export">تصدير Excel (CSV)</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="ابحث باسم الموظف أو المسؤول أو ملاحظة..." />
+        <select id="shiftFilter">
+          <option value="all">كل الشفتات</option>
+          <option value="صباحي">الشفت الصباحي</option>
+          <option value="مسائي">الشفت المسائي</option>
+        </select>
+        <select id="ratingFilter">
+          <option value="all">كل التقديرات</option>
+          <option value="excellent">ممتاز (85 فأعلى)</option>
+          <option value="verygood">جيد جداً (70 - 84)</option>
+          <option value="good">جيد (50 - 69)</option>
+          <option value="low">يحتاج متابعة (أقل من 50)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الموظف والتفاصيل</th>
+              <th>الالتزام</th>
+              <th>الأداء</th>
+              <th>التعليمات</th>
+              <th>الجماعي</th>
+              <th>المبادرة</th>
+              <th>المجموع</th>
+              <th>التقدير</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr>
+              <td colspan="9" class="empty-state">
+                <strong>جاري تحميل التقييمات...</strong>
+                يرجى الانتظار لحظات لمزامنة السجلات من قاعدة البيانات.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Manager Protected Panel (15-Day Review & Division by Actual Evaluation Count) -->
+    <section class="card" id="managerSection">
+      <div class="card-header">
+        <h2 class="card-title">لوحة المدير — مراجعة كل 15 يوم</h2>
+        <span class="card-badge" id="managerLockBadge">مقفل برمز</span>
+      </div>
+
+      <div id="managerLockBox" class="manager-lock">
+        <input type="password" id="managerPinInput" placeholder="أدخل رمز المدير..." autocomplete="off" />
+        <button type="button" id="unlockManagerBtn" class="btn-primary" style="min-width:120px;">دخول</button>
+        <span id="managerLockMsg" class="feedback-msg" style="margin:0;"></span>
+      </div>
+
+      <div id="managerDashboard" style="display:none;">
+        <div class="manager-controls">
+          <div>
+            <label for="periodSelect" style="margin-bottom:3px;">فترة المراجعة</label>
+            <select id="periodSelect">
+              <option value="15">آخر 15 يوم</option>
+              <option value="30">آخر 30 يوم</option>
+              <option value="all">كل السجلات</option>
+            </select>
+          </div>
+          <div style="margin-right:auto;">
+            <button type="button" id="lockManagerBtn" class="btn-secondary">قفل اللوحة</button>
+          </div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>الموظف والمقيّم</th>
-                <th>الالتزام</th>
-                <th>الأداء</th>
-                <th>التعليمات</th>
-                <th>العمل الجماعي</th>
-                <th>المبادرة</th>
-                <th>المجموع</th>
-                <th>التقدير</th>
-                <th>إجراء</th>
+                <th>الموظف</th>
+                <th>عدد التقييمات المسجلة</th>
+                <th>مجموع الدرجات</th>
+                <th>الصافي (المجموع ÷ عدد التقييمات)</th>
+                <th>الحالة والتقدير</th>
               </tr>
             </thead>
-            <tbody id="recordsBody">
+            <tbody id="managerSummaryBody">
               <tr>
-                <td colspan="9" class="empty-state">
-                  <strong>جاري تحميل التقييمات...</strong>
-                  يرجى الانتظار لحظات لمزامنة السجلات من قاعدة البيانات.
-                </td>
+                <td colspan="5" class="empty-state">لا توجد بيانات متاحة حالياً.</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
 
   <script type="module">
@@ -398,6 +630,7 @@
 
     const DB_BASE = "https://staff-evaluation-102a0-default-rtdb.europe-west1.firebasedatabase.app";
     const REST_URL = `${DB_BASE}/evaluations.json`;
+    const MANAGER_PIN = "2026"; // يمكنك تغيير رمز المدير من هنا
 
     const firebaseConfig = {
       projectId: "staff-evaluation-102a0",
@@ -413,6 +646,7 @@
     const statusPill = document.getElementById("connectionStatus");
     const statusText = document.getElementById("statusText");
     const form = document.getElementById("evalForm");
+    const formTitle = document.getElementById("formTitle");
     const submitBtn = document.getElementById("submitBtn");
     const resetBtn = document.getElementById("resetBtn");
     const feedbackMsg = document.getElementById("feedbackMsg");
@@ -420,6 +654,7 @@
     const liveRatingLabel = document.getElementById("liveRatingLabel");
     const recordsBody = document.getElementById("recordsBody");
     const searchInput = document.getElementById("searchInput");
+    const shiftFilter = document.getElementById("shiftFilter");
     const ratingFilter = document.getElementById("ratingFilter");
     const exportCsvBtn = document.getElementById("exportCsvBtn");
 
@@ -427,6 +662,11 @@
     const statAvg = document.getElementById("statAvg");
     const statTop = document.getElementById("statTop");
     const statTopName = document.getElementById("statTopName");
+
+    const employeeNameEl = document.getElementById("employeeName");
+    const evaluatorNameEl = document.getElementById("evaluatorName");
+    const shiftSelectEl = document.getElementById("shiftSelect");
+    const notesInputEl = document.getElementById("notesInput");
 
     const scoreInputs = [
       document.getElementById("commitment"),
@@ -436,8 +676,22 @@
       document.getElementById("initiative")
     ];
 
+    // Manager elements
+    const managerPinInput = document.getElementById("managerPinInput");
+    const unlockManagerBtn = document.getElementById("unlockManagerBtn");
+    const lockManagerBtn = document.getElementById("lockManagerBtn");
+    const managerLockBox = document.getElementById("managerLockBox");
+    const managerDashboard = document.getElementById("managerDashboard");
+    const managerLockBadge = document.getElementById("managerLockBadge");
+    const managerLockMsg = document.getElementById("managerLockMsg");
+    const periodSelect = document.getElementById("periodSelect");
+    const managerSummaryBody = document.getElementById("managerSummaryBody");
+
     let allRecords = [];
     let sdkConnected = false;
+    let editingId = null;
+    let editingCreatedAt = null;
+    let managerUnlocked = false;
 
     function setConnectedUI(modeText, state = "connected") {
       statusPill.classList.remove("connected", "error");
@@ -446,9 +700,10 @@
       statusText.textContent = modeText;
     }
 
-    function clampScore(val) {
-      const num = Number(val);
-      if (Number.isNaN(num)) return 0;
+    function parseScoreInput(rawVal) {
+      if (rawVal === "" || rawVal === null || rawVal === undefined) return null;
+      const num = Number(rawVal);
+      if (Number.isNaN(num)) return null;
       return Math.min(20, Math.max(0, Math.round(num)));
     }
 
@@ -460,7 +715,14 @@
     }
 
     function updateLiveTotal() {
-      const sum = scoreInputs.reduce((acc, input) => acc + clampScore(input.value), 0);
+      const parsed = scoreInputs.map((input) => parseScoreInput(input.value));
+      const anyFilled = parsed.some((v) => v !== null);
+      if (!anyFilled) {
+        totalScoreEl.textContent = "— / 100";
+        liveRatingLabel.textContent = "أدخل الدرجات الخمس لحساب المجموع";
+        return null;
+      }
+      const sum = parsed.reduce((acc, v) => acc + (v ?? 0), 0);
       const info = getRatingInfo(sum);
       totalScoreEl.textContent = `${sum} / 100`;
       liveRatingLabel.textContent = `التقدير المتوقع: ${info.label}`;
@@ -470,15 +732,28 @@
     scoreInputs.forEach((input) => {
       input.addEventListener("input", updateLiveTotal);
       input.addEventListener("blur", () => {
-        input.value = clampScore(input.value);
+        if (input.value.trim() === "") {
+          updateLiveTotal();
+          return;
+        }
+        input.value = String(parseScoreInput(input.value));
         updateLiveTotal();
       });
     });
 
+    function exitEditMode() {
+      editingId = null;
+      editingCreatedAt = null;
+      formTitle.textContent = "إدخال تقييم جديد";
+      submitBtn.textContent = "اعتماد وحفظ التقييم";
+    }
+
     resetBtn.addEventListener("click", () => {
       form.reset();
-      scoreInputs.forEach((i) => (i.value = 18));
+      scoreInputs.forEach((i) => (i.value = ""));
+      notesInputEl.value = "";
       feedbackMsg.textContent = "";
+      exitEditMode();
       updateLiveTotal();
     });
 
@@ -503,6 +778,8 @@
           id,
           employeeName: data.employeeName || "غير محدد",
           evaluatorName: data.evaluatorName || "غير محدد",
+          shift: data.shift || "مسائي",
+          notes: data.notes || "",
           commitment: Number(data.commitment ?? 0),
           performance: Number(data.performance ?? 0),
           instructions: Number(data.instructions ?? 0),
@@ -533,21 +810,112 @@
       statTopName.textContent = `الموظف: ${topRecord.employeeName}`;
     }
 
+    function renderManagerSummary() {
+      if (!managerUnlocked) return;
+
+      const daysVal = periodSelect.value;
+      const now = Date.now();
+      const periodRecords =
+        daysVal === "all"
+          ? allRecords
+          : allRecords.filter((r) => {
+              const days = Number(daysVal);
+              return r.createdAt >= now - days * 24 * 60 * 60 * 1000;
+            });
+
+      if (periodRecords.length === 0) {
+        managerSummaryBody.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty-state">لا توجد تقييمات ضمن هذه الفترة.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      const grouped = new Map();
+      for (const r of periodRecords) {
+        const key = r.employeeName.trim();
+        if (!grouped.has(key)) {
+          grouped.set(key, { name: key, count: 0, totalSum: 0 });
+        }
+        const item = grouped.get(key);
+        item.count += 1;
+        item.totalSum += r.total;
+      }
+
+      const rows = [...grouped.values()]
+        .map((g) => {
+          const netScore = g.count > 0 ? g.totalSum / g.count : 0;
+          return { ...g, netScore };
+        })
+        .sort((a, b) => b.netScore - a.netScore);
+
+      const maxExpected = daysVal === "all" ? null : Number(daysVal);
+
+      managerSummaryBody.innerHTML = rows
+        .map((item) => {
+          const info = getRatingInfo(item.netScore);
+          const overLimit = maxExpected !== null && item.count > maxExpected;
+          return `
+            <tr>
+              <td>
+                <span class="emp-name">${escapeHtml(item.name)}</span>
+                ${
+                  overLimit
+                    ? `<span class="alert-note">تنبيه: عدد التقييمات (${item.count}) يتجاوز مدة الفترة (${maxExpected} يوم)</span>`
+                    : ""
+                }
+              </td>
+              <td><span class="score-badge ltr-num">${item.count}</span></td>
+              <td><span class="ltr-num">${item.totalSum}</span></td>
+              <td><span class="score-badge ltr-num">${item.netScore.toFixed(1)} / 100</span></td>
+              <td><span class="tag ${info.cls}">${info.label}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function startEditRecord(record) {
+      editingId = record.id;
+      editingCreatedAt = record.createdAt || Date.now();
+      formTitle.textContent = `تعديل تقييم: ${record.employeeName}`;
+      submitBtn.textContent = "حفظ التعديلات";
+
+      employeeNameEl.value = record.employeeName;
+      evaluatorNameEl.value = record.evaluatorName;
+      shiftSelectEl.value = record.shift === "صباحي" ? "صباحي" : "مسائي";
+      scoreInputs[0].value = String(record.commitment);
+      scoreInputs[1].value = String(record.performance);
+      scoreInputs[2].value = String(record.instructions);
+      scoreInputs[3].value = String(record.teamwork);
+      scoreInputs[4].value = String(record.initiative);
+      notesInputEl.value = record.notes || "";
+
+      updateLiveTotal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showFeedback(`أنت الآن تعدّل سجل (${record.employeeName}).`);
+    }
+
     function renderTable() {
       const q = searchInput.value.trim().toLowerCase();
+      const shiftVal = shiftFilter.value;
       const filterVal = ratingFilter.value;
 
       const filtered = allRecords.filter((item) => {
         const matchesText =
           !q ||
           item.employeeName.toLowerCase().includes(q) ||
-          item.evaluatorName.toLowerCase().includes(q);
+          item.evaluatorName.toLowerCase().includes(q) ||
+          (item.notes && item.notes.toLowerCase().includes(q));
+        const matchesShift = shiftVal === "all" || item.shift === shiftVal;
         const info = getRatingInfo(item.total);
         const matchesRating = filterVal === "all" || info.key === filterVal;
-        return matchesText && matchesRating;
+        return matchesText && matchesShift && matchesRating;
       });
 
       renderStats(filtered);
+      renderManagerSummary();
 
       if (filtered.length === 0) {
         recordsBody.innerHTML = `
@@ -568,8 +936,9 @@
           return `
             <tr>
               <td>
-                <span class="emp-name">${escapeHtml(r.employeeName)}</span>
-                <span class="eval-meta">المقيّم: ${escapeHtml(r.evaluatorName)}${dateStr ? ` • <span class="ltr-num">${dateStr}</span>` : ""}</span>
+                <span class="emp-name">${escapeHtml(r.employeeName)} <span class="shift-pill">${escapeHtml(r.shift)}</span></span>
+                <span class="eval-meta">المسؤول: ${escapeHtml(r.evaluatorName)}${dateStr ? ` • <span class="ltr-num">${dateStr}</span>` : ""}</span>
+                ${r.notes ? `<div class="note-text">${escapeHtml(r.notes)}</div>` : ""}
               </td>
               <td class="ltr-num">${r.commitment}</td>
               <td class="ltr-num">${r.performance}</td>
@@ -579,16 +948,27 @@
               <td><span class="score-badge ltr-num">${r.total} / 100</span></td>
               <td><span class="tag ${info.cls}">${info.label}</span></td>
               <td>
-                <button type="button" class="btn-delete" data-id="${r.id}">حذف</button>
+                <div class="action-btns">
+                  <button type="button" class="btn-edit" data-edit-id="${r.id}">تعديل</button>
+                  <button type="button" class="btn-delete" data-del-id="${r.id}">حذف</button>
+                </div>
               </td>
             </tr>
           `;
         })
         .join("");
 
-      recordsBody.querySelectorAll(".btn-delete").forEach((btn) => {
+      recordsBody.querySelectorAll("[data-edit-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-edit-id");
+          const found = allRecords.find((item) => item.id === id);
+          if (found) startEditRecord(found);
+        });
+      });
+
+      recordsBody.querySelectorAll("[data-del-id]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-id");
+          const id = btn.getAttribute("data-del-id");
           if (!id || !confirm("هل أنت متأكد من حذف هذا التقييم نهائياً؟")) return;
           try {
             if (sdkConnected) {
@@ -598,6 +978,7 @@
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
               await fetchViaRest();
             }
+            if (editingId === id) exitEditMode();
             showFeedback("تم حذف التقييم بنجاح.");
           } catch (err) {
             showFeedback(`تعذر الحذف: ${err.message}`, true);
@@ -630,37 +1011,49 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const employeeName = document.getElementById("employeeName").value.trim();
-      const evaluatorName = document.getElementById("evaluatorName").value.trim();
+      const employeeName = employeeNameEl.value.trim();
+      const evaluatorName = evaluatorNameEl.value.trim();
 
       if (!employeeName || !evaluatorName) {
-        showFeedback("يرجى إدخال اسم الموظف واسم المقيّم أولاً.", true);
+        showFeedback("يرجى إدخال اسم الموظف واسم المسؤول أولاً.", true);
         return;
       }
+
+      const scores = scoreInputs.map((inp) => parseScoreInput(inp.value));
+      if (scores.some((s) => s === null)) {
+        showFeedback("يرجى إدخال درجة لكل معيار من المعايير الخمسة (من 0 إلى 20).", true);
+        return;
+      }
+
+      const [commitment, performance, instructions, teamwork, initiative] = scores;
+      const total = commitment + performance + instructions + teamwork + initiative;
 
       const payload = {
         employeeName,
         evaluatorName,
-        commitment: clampScore(document.getElementById("commitment").value),
-        performance: clampScore(document.getElementById("performance").value),
-        instructions: clampScore(document.getElementById("instructions").value),
-        teamwork: clampScore(document.getElementById("teamwork").value),
-        initiative: clampScore(document.getElementById("initiative").value),
-        createdAt: Date.now()
+        shift: shiftSelectEl.value,
+        notes: notesInputEl.value.trim(),
+        commitment,
+        performance,
+        instructions,
+        teamwork,
+        initiative,
+        total,
+        createdAt: editingId ? editingCreatedAt : Date.now(),
+        updatedAt: Date.now()
       };
-      payload.total =
-        payload.commitment +
-        payload.performance +
-        payload.instructions +
-        payload.teamwork +
-        payload.initiative;
 
       submitBtn.disabled = true;
       submitBtn.textContent = "جاري الحفظ...";
 
       try {
-        const res = await fetch(REST_URL, {
-          method: "POST",
+        const targetUrl = editingId
+          ? `${DB_BASE}/evaluations/${editingId}.json`
+          : REST_URL;
+        const method = editingId ? "PUT" : "POST";
+
+        const res = await fetch(targetUrl, {
+          method,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
@@ -671,20 +1064,61 @@
         }
 
         await fetchViaRest();
-        showFeedback(`تم حفظ تقييم (${employeeName}) بنجاح — المجموع: ${payload.total} / 100`);
-        document.getElementById("employeeName").value = "";
-        document.getElementById("employeeName").focus();
+        const wasEditing = Boolean(editingId);
+        exitEditMode();
+        scoreInputs.forEach((inp) => (inp.value = ""));
+        notesInputEl.value = "";
+        employeeNameEl.value = "";
+        updateLiveTotal();
+        employeeNameEl.focus();
+        showFeedback(
+          wasEditing
+            ? `تم تحديث تقييم (${employeeName}) بنجاح — المجموع: ${total} / 100`
+            : `تم حفظ تقييم (${employeeName}) بنجاح — المجموع: ${total} / 100`
+        );
       } catch (err) {
         console.error(err);
         setConnectedUI("تعذر الحفظ — راجع التفاصيل بالأسفل", "error");
         showFeedback(`فشل حفظ التقييم: ${err.message}`, true);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "اعتماد وحفظ التقييم";
+        submitBtn.textContent = editingId ? "حفظ التعديلات" : "اعتماد وحفظ التقييم";
       }
     });
 
+    // Manager Lock/Unlock
+    unlockManagerBtn.addEventListener("click", () => {
+      if (managerPinInput.value.trim() === MANAGER_PIN) {
+        managerUnlocked = true;
+        managerPinInput.value = "";
+        managerLockMsg.textContent = "";
+        managerLockBox.style.display = "none";
+        managerDashboard.style.display = "block";
+        managerLockBadge.textContent = "مفتوح";
+        renderManagerSummary();
+      } else {
+        managerLockMsg.textContent = "الرمز غير صحيح.";
+        managerLockMsg.style.color = "#b91c1c";
+      }
+    });
+
+    managerPinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        unlockManagerBtn.click();
+      }
+    });
+
+    lockManagerBtn.addEventListener("click", () => {
+      managerUnlocked = false;
+      managerDashboard.style.display = "none";
+      managerLockBox.style.display = "flex";
+      managerLockBadge.textContent = "مقفل برمز";
+    });
+
+    periodSelect.addEventListener("change", renderManagerSummary);
     searchInput.addEventListener("input", renderTable);
+    shiftFilter.addEventListener("change", renderTable);
     ratingFilter.addEventListener("change", renderTable);
 
     exportCsvBtn.addEventListener("click", () => {
@@ -692,12 +1126,32 @@
         alert("لا توجد بيانات لتصديرها.");
         return;
       }
-      const headers = ["الموظف", "المقيم", "الالتزام", "الاداء", "التعليمات", "العمل الجماعي", "المبادرة", "المجموع", "التقدير", "التاريخ"];
+      const headers = [
+        "الموظف",
+        "الشفت",
+        "المسؤول",
+        "الالتزام",
+        "الاداء",
+        "التعليمات",
+        "العمل الجماعي",
+        "المبادرة",
+        "المجموع",
+        "التقدير",
+        "ملاحظات",
+        "التاريخ"
+      ];
       const rows = allRecords.map((r) => [
         `"${r.employeeName.replace(/"/g, '""')}"`,
+        `"${r.shift.replace(/"/g, '""')}"`,
         `"${r.evaluatorName.replace(/"/g, '""')}"`,
-        r.commitment, r.performance, r.instructions, r.teamwork, r.initiative, r.total,
+        r.commitment,
+        r.performance,
+        r.instructions,
+        r.teamwork,
+        r.initiative,
+        r.total,
         `"${getRatingInfo(r.total).label}"`,
+        `"${(r.notes || "").replace(/"/g, '""')}"`,
         `"${formatDate(r.createdAt)}"`
       ]);
       const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((row) => row.join(","))].join("\n");
